@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Messengers 2: The Scarecrow - Terror Cinematográfico</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Creepster&family=Nosifer&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a0a0a 50%, #2a0a0a 100%);
+            color: #fff;
+            overflow-x: hidden;
+            min-height: 100vh;
+            transition: background 0.15s ease;
+        }
+
+        .fog {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 30%),
+                radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 40% 40%, rgba(255, 255, 255, 0.06) 0%, transparent 50%);
+            animation: fogMove 20s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes fogMove {
+            0%, 100% { 
+                transform: translateX(0) scale(1);
+                opacity: 0.3;
+            }
+            25% { 
+                transform: translateX(20px) scale(1.1);
+                opacity: 0.5;
+            }
+            50% { 
+                transform: translateX(-10px) scale(0.9);
+                opacity: 0.4;
+            }
+            75% { 
+                transform: translateX(15px) scale(1.05);
+                opacity: 0.6;
+            }
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 3;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .title {
+            font-family: 'Nosifer', cursive;
+            font-size: 3.2rem;
+            color: #ff4444;
+            text-shadow: 
+                0 0 10px #ff4444,
+                0 0 20px #ff4444,
+                0 0 30px #ff4444,
+                0 0 40px #ff4444;
+            margin-bottom: 10px;
+            animation: glow 2s ease-in-out infinite alternate;
+            cursor: pointer;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 
+                    0 0 10px #ff4444,
+                    0 0 20px #ff4444,
+                    0 0 30px #ff4444,
+                    0 0 40px #ff4444;
+            }
+            to {
+                text-shadow: 
+                    0 0 20px #ff4444,
+                    0 0 30px #ff4444,
+                    0 0 40px #ff4444,
+                    0 0 50px #ff4444,
+                    0 0 60px #ff4444;
+            }
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            color: #ccc;
+            font-style: italic;
+        }
+
+        .movie-poster {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .farm-scene {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 30px;
+            margin-bottom: 20px;
+            min-height: 120px;
+        }
+
+        .scarecrow-icon {
+            font-size: 7rem;
+            animation: scarecrowWatch 10s ease-in-out infinite;
+            filter: drop-shadow(0 0 20px rgba(255, 68, 68, 0.5));
+            position: relative;
+        }
+
+        .crow-icon {
+            font-size: 3rem;
+            animation: crowFly 8s ease-in-out infinite;
+            position: relative;
+        }
+
+        .crow-icon:nth-child(1) {
+            animation-delay: 0s;
+            transform: translateY(-20px);
+        }
+
+        .crow-icon:nth-child(3) {
+            animation-delay: 4s;
+            transform: translateY(-30px);
+        }
+
+        @keyframes scarecrowWatch {
+            0%, 100% { 
+                transform: rotate(0deg) scale(1);
+                opacity: 0.9;
+            }
+            25% { 
+                transform: rotate(-3deg) scale(1.05);
+                opacity: 1;
+            }
+            50% { 
+                transform: rotate(2deg) scale(1.02);
+                opacity: 0.95;
+            }
+            75% { 
+                transform: rotate(-1deg) scale(1.08);
+                opacity: 1;
+            }
+        }
+
+        @keyframes crowFly {
+            0%, 100% { 
+                transform: translateX(0) translateY(-20px) rotate(0deg);
+                opacity: 0.8;
+            }
+            25% { 
+                transform: translateX(15px) translateY(-35px) rotate(5deg);
+                opacity: 1;
+            }
+            50% { 
+                transform: translateX(-10px) translateY(-25px) rotate(-3deg);
+                opacity: 0.9;
+            }
+            75% { 
+                transform: translateX(20px) translateY(-40px) rotate(8deg);
+                opacity: 1;
+            }
+        }
+
+        .warning-text {
+            font-family: 'Creepster', cursive;
+            font-size: 1.2rem;
+            color: #ff4444;
+            margin-top: 15px;
+            animation: fieldWhisper 6s ease-in-out infinite;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        @keyframes fieldWhisper {
+            0%, 100% {
+                opacity: 0.6;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.03);
+                color: #ff6666;
+            }
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .info-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid #444;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: left;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            border-color: #ff4444;
+            box-shadow: 
+                0 10px 30px rgba(255, 68, 68, 0.3),
+                0 0 20px rgba(255, 68, 68, 0.2);
+        }
+
+        .info-card h3 {
+            color: #ff4444;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-card p {
+            color: #ccc;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .info-card ul {
+            color: #ccc;
+            line-height: 1.6;
+            margin-left: 20px;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .synopsis {
+            background: rgba(255, 68, 68, 0.1);
+            border: 2px solid #ff4444;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .synopsis h3 {
+            color: #ff4444;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+
+        .synopsis p {
+            color: #ccc;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .prequel-note {
+            background: rgba(75, 0, 130, 0.2);
+            border: 2px solid #8A2BE2;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .prequel-note h4 {
+            color: #DDA0DD;
+            margin-bottom: 10px;
+        }
+
+        .prequel-note p {
+            color: #ccc;
+        }
+
+        .dvd-note {
+            background: rgba(255, 140, 0, 0.2);
+            border: 2px solid #FF8C00;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+
+        .dvd-note h4 {
+            color: #FFB347;
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+
+        .dvd-note p {
+            color: #ccc;
+            font-size: 0.9rem;
+        }
+
+        .curiosities {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px dashed #666;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            color: #ccc;
+            margin-bottom: 30px;
+        }
+
+        .curiosities h4 {
+            color: #ff4444;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .footer {
+            text-align: center;
+            color: #adacac;
+            font-size: 0.95rem;
+        }
+
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .stars {
+            color: #ff4444;
+            font-size: 1.2rem;
+        }
+
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2rem;
+            }
+            
+            .container {
+                padding: 15px;
+            }
+            
+            .info-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .info-card {
+                padding: 20px;
+            }
+
+            .farm-scene {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+                min-height: auto;
+            }
+
+            .scarecrow-icon {
+                font-size: 5rem;
+            }
+
+            .crow-icon {
+                font-size: 2.5rem;
+            }
+
+            .warning-text {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="fog"></div>
+    
+    <div class="container">
+        <header class="header">
+            <h1 class="title">THE MESSENGERS 2</h1>
+            <p class="subtitle">The Scarecrow (2009)</p>
+        </header>
+
+        <div class="movie-poster">
+            <div class="farm-scene">
+                <span class="crow-icon">🐦‍⬛</span>
+                <span class="scarecrow-icon">🧙‍♂️</span>
+                <span class="crow-icon">🐦‍⬛</span>
+            </div>
+            <div class="warning-text">"Some things are better left buried"</div>
+        </div>
+
+        <div class="synopsis">
+            <h3>🎬 Sinopsis</h3>
+            <p>
+                John Rollins es un granjero que lucha por mantener a flote su granja familiar en Dakota del Norte. Desesperado por salvar sus cultivos de una plaga de cuervos, decide construir un espantapájaros utilizando los objetos que encuentra en el granero. Sin embargo, este espantapájaros está hecho con los restos de un asesino ejecutado años atrás. Pronto, John descubre que el espantapájaros tiene poderes sobrenaturales que protegen sus cultivos, pero a un precio terrible: cada vez que ayuda, exige algo a cambio, y sus demandas se vuelven cada vez más siniestras.
+            </p>
+        </div>
+
+        <div class="info-grid">
+            <div class="info-card">
+                <h3>📽️ Información Técnica</h3>
+                <p><strong>Director:</strong> Martin Barnewitz</p>
+                <p><strong>Año:</strong> 2009</p>
+                <p><strong>Duración:</strong> 94 minutos</p>
+                <p><strong>Género:</strong> Terror sobrenatural</p>
+                <p><strong>Clasificación:</strong> R</p>
+                <div class="rating">
+                    <strong>Calificación:</strong>
+                    <span class="stars">★★☆☆☆</span>
+                    <span>4.7/10 IMDb</span>
+                </div>
+                <div class="dvd-note">
+                    <h4>📀 Lanzamiento Directo</h4>
+                    <p>Película lanzada directamente a DVD/video bajo el sello Ghost House Pictures de Sam Raimi</p>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <h3>🎭 Reparto Principal</h3>
+                <ul>
+                    <li><strong>Norman Reedus</strong> - John Rollins</li>
+                    <li><strong>Heather Stephens</strong> - Mary Rollins</li>
+                    <li><strong>Claire Holt</strong> - Lindsey Rollins</li>
+                    <li><strong>Richard Riehle</strong> - Jude Weatherby</li>
+                    <li><strong>Darcy Fowers</strong> - Michael Rollins</li>
+                    <li><strong>Laurence Mason</strong> - Deputy Anderson</li>
+                </ul>
+                <div class="prequel-note">
+                    <h4>🔄 Precuela de The Messengers</h4>
+                    <p>Esta película sirve como precuela de "The Messengers" (2007), explicando los eventos que ocurrieron antes en la granja</p>
+                </div>
+            </div>
+
+            <div class="info-card full-width">
+                <h3>🔍 Norman Reedus y el Terror Rural</h3>
+                <p>
+                    "The Messengers 2: The Scarecrow" presenta a Norman Reedus (quien más tarde se haría famoso como Daryl Dixon en The Walking Dead) en el papel principal de un granjero desesperado. La película explora el terror rural clásico con elementos sobrenaturales, centrándose en la tradición del folklore estadounidense sobre espantapájaros malditos y pactos con fuerzas oscuras.
+                </p>
+                <p>
+                    <strong>Conexión con la franquicia:</strong> Aunque es una precuela, funciona como una historia independiente que establece la historia siniestra de la granja donde ocurren los eventos de la primera película.
+                </p>
+            </div>
+        </div>
+
+        <div class="curiosities">
+            <h4>🎃 Datos Curiosos</h4>
+            <p>
+                • Norman Reedus filmó esta película antes de su icónico papel en The Walking Dead<br>
+                • El espantapájaros fue diseñado para ser progresivamente más siniestro a medida que avanza la película<br>
+                • Fue producida bajo Ghost House Pictures, la compañía de Sam Raimi y Rob Tapert<br>
+                • Claire Holt (H2O: Just Add Water, The Vampire Diaries) hace su debut cinematográfico<br>
+                • La película utiliza efectos prácticos para la mayoría de las secuencias de terror<br>
+                • Aunque es una precuela, se puede ver independientemente de la primera película<br>
+                • El rodaje se realizó principalmente en Bulgaria para reducir costos de producción
+            </p>
+        </div>
+
+        <footer class="footer">
+            <p>🎃 Halloween <script>document.write(new Date().getFullYear())</script>. Biblioteca y área académica. 🎃</p>
+            <p>Cuidado con lo que plantas... nunca sabes qué puede crecer 🌾</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelector('.title').addEventListener('click', () => {
+                const title = document.querySelector('.title');
+                title.style.animation = 'none';
+                setTimeout(() => {
+                    title.style.animation = 'glow 2s ease-in-out infinite alternate';
+                }, 100);
+            });
+
+            document.querySelectorAll('.info-card').forEach(card => {
+                card.addEventListener('touchstart', () => {
+                    card.style.transform = 'translateY(-3px) scale(1.01)';
+                    card.style.borderColor = '#ff4444';
+                });
+                
+                card.addEventListener('touchend', () => {
+                    setTimeout(() => {
+                        card.style.transform = 'translateY(0) scale(1)';
+                        card.style.borderColor = '#444';
+                    }, 150);
+                });
+            });
+
+            const scarecrowIcon = document.querySelector('.scarecrow-icon');
+            setInterval(() => {
+                if (Math.random() > 0.88) {
+                    scarecrowIcon.style.transform = 'scale(1.2) rotate(10deg)';
+                    scarecrowIcon.style.filter = 'drop-shadow(0 0 30px rgba(255, 0, 0, 0.7))';
+                    setTimeout(() => {
+                        scarecrowIcon.style.transform = 'scale(1) rotate(0deg)';
+                        scarecrowIcon.style.filter = 'drop-shadow(0 0 20px rgba(255, 68, 68, 0.5))';
+                    }, 600);
+                }
+            }, 4500);
+
+            const crows = document.querySelectorAll('.crow-icon');
+            crows.forEach((crow, index) => {
+                setInterval(() => {
+                    if (Math.random() > 0.85) {
+                        const randomX = (Math.random() - 0.5) * 40;
+                        const randomY = (Math.random() - 0.5) * 20;
+                        crow.style.transform = `translateX(${randomX}px) translateY(${randomY - 30}px) rotate(${randomX/2}deg)`;
+                        setTimeout(() => {
+                            crow.style.transform = `translateX(0) translateY(-${20 + index * 10}px) rotate(0deg)`;
+                        }, 800);
+                    }
+                }, 3500 + (index * 2000));
+            });
+
+            setInterval(() => {
+                if (Math.random() > 0.92) {
+                    const body = document.body;
+                    body.style.background = 'linear-gradient(135deg, #1a0800 0%, #2a1000 50%, #0a0300 100%)';
+                    setTimeout(() => {
+                        body.style.background = 'linear-gradient(135deg, #0a0a0a 0%, #1a0a0a 50%, #2a0a0a 100%)';
+                    }, 1000);
+                }
+            }, 8000);
+
+            const warningText = document.querySelector('.warning-text');
+            setInterval(() => {
+                if (Math.random() > 0.9) {
+                    warningText.style.fontSize = '1.4rem';
+                    warningText.style.color = '#8B4513';
+                    warningText.style.textShadow = '0 0 15px #8B4513';
+                    setTimeout(() => {
+                        warningText.style.fontSize = '1.2rem';
+                        warningText.style.color = '#ff4444';
+                        warningText.style.textShadow = 'none';
+                    }, 500);
+                }
+            }, 7000);
+
+            scarecrowIcon.addEventListener('mouseenter', () => {
+                crows.forEach(crow => {
+                    crow.style.transform = 'translateX(50px) translateY(-50px) rotate(20deg)';
+                    crow.style.opacity = '0.6';
+                });
+            });
+
+            scarecrowIcon.addEventListener('mouseleave', () => {
+                crows.forEach((crow, index) => {
+                    crow.style.transform = `translateX(0) translateY(-${20 + index * 10}px) rotate(0deg)`;
+                    crow.style.opacity = '0.8';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
